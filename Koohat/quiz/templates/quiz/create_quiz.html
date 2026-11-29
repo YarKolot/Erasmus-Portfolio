@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Koohat - Create Quiz{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/create_quiz.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="create-quiz-section">
+    <div class="create-quiz-container">
+        <div class="quiz-header">
+            <h1 class="quiz-title">Create Your Quiz</h1>
+            <p class="quiz-subtitle">Design your perfect quiz by adding questions and answers.</p>
+        </div>
+
+        <form id="quizForm" method="post" action="{% url 'create_quiz' %}">
+            {% csrf_token %}
+            <div class="quiz-settings">
+                <h2 class="settings-title">Quiz Settings</h2>
+                <div class="settings-grid">
+                    <div class="form-group">
+                        <label class="form-label">Quiz Title</label>
+                        <input type="text" name="title" id="quizTitle" value="{{ old.title|default:'' }}" class="form-input" placeholder="Enter quiz title">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Num of Questions (max 40)</label>
+                        <div class="pill-input-container">
+                            <button type="button" class="pill-btn pill-btn-left" id="decreaseBtn">-</button>
+                            <input type="text" name="question_count" id="questionCount" class="form-input pill-input" value="{{ old_question_count|default:1 }}" maxlength="2" pattern="[0-9]*">
+                            <button type="button" class="pill-btn pill-btn-right" id="increaseBtn">+</button>
+                        </div>
+                    </div>
+                </div>
+                {% include 'partials/messages.html' %}
+            </div>
+
+            <div id="questionsContainer" class="questions-container">
+            </div>
+
+            <div class="quiz-actions">
+                <button type="submit" id="saveQuiz" class="btn-primary">
+                    Save Quiz
+                </button>
+                <a href="{% url 'index' %}" class="btn-secondary">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</section>
+
+<template id="questionTemplate">
+    <div class="question-block">
+        <div class="question-header">
+            <h3 class="question-title">Question <span class="question-number">1</span></h3>
+            <select class="question-type">
+                <option value="2">A/B (2 options)</option>
+                <option value="3">A/B/C (3 options)</option>
+                <option value="4">A/B/C/D (4 options)</option>
+            </select>
+        </div>
+        <div class="space-y-4">
+            <div class="form-group">
+                <label class="form-label">Question Text</label>
+                <input type="text" class="question-text form-input" placeholder="Enter your question">
+            </div>
+            <div class="answers-container">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Correct Answer</label>
+                <div class="correct-answer-container">
+                    <select class="correct-answer form-select">
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                    </select>
+                    <button type="button" class="add-next-btn">Add Next</button>
+                    <button type="button" class="delete-question-btn">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+{% endblock %}
+
+{% block scripts %}
+{% if old_data_json %}
+<script>window.OLD_QUIZ = {{ old_data_json|safe }};</script>
+{% endif %}
+<script src="{% static 'js/components/quiz_creator.js' %}"></script>
+{% endblock %}

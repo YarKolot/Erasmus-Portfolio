@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Koohat - Join Room{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/join_room.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="join-room-section">
+    <div class="join-room-container">
+        <h1 class="join-room-title">Join a Game</h1>
+        <p class="join-room-subtitle">Enter the game code provided by the host to join the quiz room.</p>
+
+        <div>
+            <input id="joinCode" type="text" maxlength="10" placeholder="Enter code e.g. 1234-AB" class="join-code-input" />
+            <input id="defaultUsername" type="hidden" value="{{ default_username }}" />
+
+            <div class="join-buttons">
+                <button id="joinBtn" class="btn-primary">Join Game</button>
+                <a href="{% url 'index' %}" class="btn-secondary">Back</a>
+            </div>
+
+            <p id="joinError" class="join-error hidden"></p>
+        </div>
+    </div>
+</section>
+
+<div id="usernameModal" class="join-modal-overlay hidden" aria-hidden="true">
+    <div class="join-modal" role="dialog" aria-modal="true" aria-labelledby="usernameModalTitle">
+        <h2 id="usernameModalTitle" class="join-modal-title">Enter Nickname</h2>
+        <p class="join-modal-subtitle">Choose your name before joining the room.</p>
+        <input id="usernameInput" type="text" maxlength="64" class="join-code-input join-modal-input" placeholder="Your nickname" />
+        <p id="usernameError" class="join-error hidden"></p>
+        <div class="join-modal-actions">
+            <button id="usernameConfirmBtn" type="button" class="btn-primary">Confirm</button>
+            <button id="usernameCancelBtn" type="button" class="btn-secondary">Cancel</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/join_room.js' %}"></script>
+{% endblock %}

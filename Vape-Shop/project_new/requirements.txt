@@ -1,0 +1,2 @@
+aiogram==3.13.1
+mysql-connector-python==9.0.0

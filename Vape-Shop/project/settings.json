@@ -1,0 +1,29 @@
+{
+  "bot_token": "8667843281:AAGH3ZzJYLO7QskzOxuP465vivtqYiY0l3U",
+  "orders_chat_id": -1003722571177,
+  "admin_ids": [5076205351],
+  "bot_username": "cloud_zone_shop_bot",
+  "database": {
+    "host": "localhost",
+    "port": 3306,
+    "user": "root",
+    "password": "",
+    "database": "tg_shop"
+  },
+  "site": {
+    "catalog_url": "http://127.0.0.1:5000/catalog",
+    "tg_bot_url": "https://t.me/cloud_zone_shop_bot",
+    "catalog_hover_blur_enabled": false,
+    "csp_allow_unsafe_eval": true
+  },
+  "bot_config": {
+    "order_cooldown_seconds": 60,
+    "max_order_codes_length": 200,
+    "max_message_length": 50,
+    "min_tg_length": 3,
+    "phone_min_length": 10,
+    "phone_max_length": 15,
+    "email_max_length": 30,
+    "tg_channel_url": "https://t.me/+1Ayw1UcOuflmY2Y0"
+  }
+}

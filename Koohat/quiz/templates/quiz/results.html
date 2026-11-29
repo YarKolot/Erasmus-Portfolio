@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Results{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/results.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="results-section">
+  <div class="results-container">
+    <h1 class="results-title">Results</h1>
+    <p class="results-subtitle">Your quiz performance</p>
+
+    <div class="results-info">
+      <div class="results-detail"><strong>Quiz title:</strong> {{ quiz.title }}</div>
+      <div class="results-detail"><strong>Your score:</strong> {{ score }}/{{ total }} ({{ percent }}%)</div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Question</th>
+          <th>Your Answer</th>
+          <th>Correct Answer</th>
+          <th>Result</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in results %}
+          <tr class="result-item {% if r.is_correct %}correct-row{% else %}wrong-row{% endif %}">
+            <td>{{ r.text }}</td>
+            <td>
+              {% if r.user_answer %}
+                {{ r.user_answer }}: {{ r.user_answer_text }}
+              {% else %}
+                —
+              {% endif %}
+            </td>
+            <td>
+              {% if r.correct_answer %}
+                {{ r.correct_answer }}: {{ r.correct_answer_text }}
+              {% else %}
+                —
+              {% endif %}
+            </td>
+            <td class="result-status">
+              {% if r.is_correct %}
+                Correct
+              {% else %}
+                Wrong
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

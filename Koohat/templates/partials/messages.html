@@ -1,0 +1,11 @@
+{% comment %}Reusable messages partial. Include this where you want to render Django messages.{% endcomment %}
+{% if messages %}
+    {% for message in messages %}
+        <div class="message {{ message.tags }}">
+            <span class="message-icon">
+                {% if message.tags == 'error' %}✕{% elif message.tags == 'success' %}✓{% elif message.tags == 'warning' %}⚠{% elif message.tags == 'info' %}ℹ{% else %}•{% endif %}
+            </span>
+            <span class="message-content">{{ message }}</span>
+        </div>
+    {% endfor %}
+{% endif %}

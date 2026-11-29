@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Play Quiz{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/play_quiz.css' %}">
+{% endblock %}
+
+{% block content %}
+<div id="time-bar"></div>
+<div
+  class="play-quiz-container"
+  id="play-quiz-root"
+  data-quiz-id="{{ quiz.id }}"
+  data-room-code="{{ room.code }}"
+  data-username="{{ default_username }}"
+  data-is-host="{% if is_host %}1{% else %}0{% endif %}"
+>
+  <p><strong>Code:</strong> {{ room.code }}</p>
+
+  <div id="quiz-container" class="quiz-stage" aria-live="polite">
+    <h1 class="question-title" id="question-title">Waiting for host to start the game...</h1>
+    <div class="answers" id="answers-container"></div>
+    <p id="quiz-info"></p>
+  </div>
+
+  <div id="leaderboard-panel" class="result-panel hidden" aria-live="polite"></div>
+  <div id="summary-panel" class="result-panel hidden" aria-live="polite"></div>
+
+  <template id="leaderboard-template">
+    <div class="glass-card leaderboard-card panel-enter">
+      <h2 class="panel-title">Leaderboard</h2>
+      <div class="panel-table-wrap">
+        <table class="panel-table leaderboard-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Player</th>
+              <th>Score</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </template>
+
+  <template id="summary-template">
+    <div class="glass-card summary-card panel-enter">
+      <h2 class="panel-title">Your Answers</h2>
+      <div class="panel-table-wrap">
+        <table class="panel-table summary-table">
+          <thead>
+            <tr>
+              <th>Question</th>
+              <th>Your Answer</th>
+              <th>Correct Answer</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </template>
+
+  <template id="leaderboard-row-template">
+    <tr>
+      <td class="place-cell"></td>
+      <td class="name-cell"></td>
+      <td class="score-cell"></td>
+    </tr>
+  </template>
+
+  <template id="summary-row-template">
+    <tr>
+      <td class="question-cell"></td>
+      <td class="user-answer-cell"></td>
+      <td class="correct-answer-cell"></td>
+      <td class="result-cell"></td>
+    </tr>
+  </template>
+
+  <div id="question-transition-overlay" class="question-transition-overlay" aria-hidden="true"></div>
+  <div id="timer-pulse" class="timer-pulse" aria-hidden="true"></div>
+  <div id="phase-overlay" class="phase-overlay" aria-hidden="true"></div>
+
+  <input type="hidden" id="csrf-token" value="{{ csrf_token }}">
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const quizId = "{{ quiz.id }}";
+  const csrfToken = document.getElementById("csrf-token").value;
+</script>
+<script src="{% static 'js/play_quiz.js' %}"></script>
+{% endblock %}

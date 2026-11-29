@@ -1,0 +1,476 @@
+/* ========================================
+   Create Quiz Page Styles - Pure Black & White Theme
+   ======================================== */
+
+/* Global Animations */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========================================
+   Main Section
+   ======================================== */
+.create-quiz-section {
+    min-height: 100vh;
+    padding: 6rem 1.5rem 5rem;
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    animation: fadeInUp 0.5s ease-in-out;
+}
+
+/* ========================================
+   Container
+   ======================================== */
+.create-quiz-container {
+    max-width: 56rem;
+    margin: 0 auto;
+}
+
+/* ========================================
+   Header Section
+   ======================================== */
+.quiz-header {
+    text-align: center; 
+    margin-bottom: 3rem;
+    animation: fadeInUp 0.5s ease-in-out 0.2s both;
+}
+
+.quiz-title {
+    font-size: 3.5rem;
+    font-weight: 900;
+    margin-bottom: 1rem;
+    letter-spacing: -0.05em;
+    color: var(--text-color);
+    line-height: 1.1;
+    animation: fadeInUp 0.5s ease-in-out 0.3s both;
+}
+
+.quiz-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-color);
+    opacity: 0.8;
+    animation: fadeInUp 0.5s ease-in-out 0.5s both;
+}
+
+@media (min-width: 768px) {
+    .quiz-title { font-size: 4rem; }
+    .quiz-subtitle { font-size: 1.25rem; }
+}
+
+/* ========================================
+   Quiz Settings Section
+   ======================================== */
+.quiz-settings {
+    margin-bottom: 3rem;
+    padding: 2rem;
+    border: 1px solid var(--tetriary-color);
+    border-radius: 0.5rem;
+    background-color: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    animation: fadeInUp 0.5s ease-in-out 0.4s both;
+}
+
+.settings-title {
+    font-size: 1.875rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--text-color);
+}
+
+.settings-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .settings-grid { grid-template-columns: 70% 27%; }
+}
+
+/* ========================================
+   Form Elements
+   ======================================== */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.answer-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-label {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--text-color);
+    opacity: 0.8;
+    margin-bottom: 0.5rem;
+}
+
+.form-input,
+.form-select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 0.375rem;
+    background-color: var(--primary-color);
+    border: 1px solid var(--tetriary-color);
+    color: var(--text-color);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-input::placeholder {
+    color: var(--tetriary-color);
+}
+
+.form-input:focus,
+.form-select:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+}
+
+/* ========================================
+   Pill Input Styles
+   ======================================== */
+.pill-input-container {
+    display: flex;
+    align-items: stretch;
+}
+
+.pill-btn {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--tetriary-color);
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pill-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: var(--tetriary-color);
+}
+
+.pill-btn-left {
+    border-radius: 0.375rem 0 0 0.375rem;
+}
+
+.pill-btn-right {
+    border-radius: 0 0.375rem 0.375rem 0;
+}
+
+.pill-input {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    text-align: center;
+    flex: 1;
+}
+
+.pill-input:focus {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+}
+
+/* ========================================
+   Correct Answer Container
+   ======================================== */
+.correct-answer-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.delete-question-btn {
+    padding: 0.75rem 1rem;
+    border: 1px solid rgba(255, 59, 59, 0.3);
+    background-color: rgba(255, 59, 59, 0.1);
+    color: #ff6b6b;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.delete-question-btn:hover {
+    background-color: rgba(255, 59, 59, 0.2);
+    border-color: rgba(255, 59, 59, 0.5);
+}
+
+.add-next-btn {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--tetriary-color);
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    border-radius: 0.375rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    white-space: nowrap;
+    width: 110px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.add-next-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: var(--transparent-button-color);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.add-next-btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+
+/* ========================================
+   Questions Container
+   ======================================== */
+.questions-container {
+    margin-bottom: 2rem;
+}
+
+/* ========================================
+   Question Block
+   ======================================== */
+.question-block {
+    padding: 2rem;
+    border: 1px solid var(--tetriary-color);
+    border-radius: 0.5rem;
+    background-color: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    margin-bottom: 2rem;
+    animation: fadeInUp 0.5s ease-in-out both;
+}
+
+.question-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.question-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.question-type {
+    padding: 0.75rem 1rem;
+    border-radius: 0.375rem;
+    background-color: var(--transparent-color);
+    border: 1px solid var(--tetriary-color);
+    color: var(--text-color);
+    font-size: 0.875rem;
+    transition: all 0.3s ease;
+    width: 140px;
+}
+
+.question-type:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+}
+
+/* ========================================
+   Answers Container
+   ======================================== */
+.answers-container {
+    margin: 1.5rem 0;
+}
+
+/* ========================================
+   Action Buttons
+   ======================================== */
+.quiz-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+    animation: fadeInUp 0.8s ease-in-out 0.6s both;
+}
+
+.btn-primary,
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 2rem;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn-primary:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-secondary {
+    border: 2px solid var(--secondary-color);
+    color: var(--text-color);
+    background-color: var(--primary-color);
+}
+
+.btn-secondary::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: var(--transparent-button-color);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn-secondary:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* ========================================
+   Messages
+   ======================================== */
+
+.message {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    margin: 0.25rem 0;
+    border-radius: 0.375rem;
+    border: 1px solid transparent;
+    line-height: 1.5;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--text-color);
+    word-wrap: break-word;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    animation: fadeInUp 0.6s ease-out both;
+}
+
+.message-icon {
+    font-size: 1rem;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.message-content {
+    flex: 1;
+}
+
+.message.error {
+    background-color: rgba(255, 59, 59, 0.1);
+    border-color: rgba(255, 59, 59, 0.3);
+    color: #ff6b6b;
+}
+
+.message.error .message-icon {
+    color: #ff6b6b;
+}
+
+.message.success {
+    background-color: rgba(59, 255, 59, 0.1);
+    border-color: rgba(59, 255, 59, 0.3);
+    color: #6bff6b;
+}
+
+.message.success .message-icon {
+    color: #6bff6b;
+}
+
+.message.info {
+    background-color: rgba(59, 59, 255, 0.1);
+    border-color: rgba(59, 59, 255, 0.3);
+    color: #6b6bff;
+}
+
+.message.info .message-icon {
+    color: #6b6bff;
+}
+
+.message.warning {
+    background-color: rgba(255, 255, 59, 0.1);
+    border-color: rgba(255, 255, 59, 0.3);
+    color: #ffff6b;
+}
+
+.message.warning .message-icon {
+    color: #ffff6b;
+}
+
+/* ========================================
+   Responsive Design
+   ======================================== */
+@media (max-width: 640px) {
+    .create-quiz-section {
+        padding: 5rem 1rem 3rem;
+    }
+
+    .quiz-title {
+        font-size: 2.5rem;
+    }
+
+    .quiz-settings {
+        padding: 1.5rem;
+    }
+
+    .question-block {
+        padding: 1.5rem;
+    }
+
+    .quiz-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+        max-width: 16rem;
+    }
+}

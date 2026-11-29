@@ -1,0 +1,19 @@
+/* Theme variables */
+
+:root {
+    --text-color: white;
+    --primary-color: #000;
+    --secondary-color: #fff;
+    --transparent-color: rgba(0, 0, 0, 0.8);
+    --transparent-button-color: rgba(150, 150, 150, 0.2);
+    --tetriary-color: rgba(255, 255, 255, 0.2);
+}
+
+[data-theme="light"] {
+    --text-color: black;
+    --primary-color: #fff;
+    --secondary-color: #000;
+    --transparent-color: rgba(255, 255, 255, 0.8);
+    --transparent-button-color: rgba(150, 150, 150, 0.2);
+    --tetriary-color: rgb(150, 150, 150); 
+}

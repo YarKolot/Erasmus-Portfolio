@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Profile{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/accounts.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="profile-section">
+    <div class="profile-container">
+        <h1 class="profile-title">Profile</h1>
+        <p class="profile-subtitle">Manage your account and quizzes</p>
+
+        <div class="profile-info">
+            <div class="profile-detail"><strong>Username:</strong> {{ user.username }}</div>
+            <div class="profile-detail"><strong>Date joined:</strong> {{ user.date_joined|date:"F j, Y" }}</div>
+        </div>
+
+        <div class="quizzes-section">
+            <h2 class="quizzes-title">Your Quizzes</h2>
+            <div class="quizzes-list">
+                {% for quiz in quizzes %}
+                    <div class="quiz-item">
+                        <div class="quiz-info">
+                            <div class="quiz-name">{{ quiz.title }}</div>
+                            <div class="quiz-code">Code: <strong>{{ quiz.code }}</strong></div>
+                        </div>
+                        <div class="quiz-actions">
+                            <form method="post" action="{% url 'delete_quiz' quiz.id %}" style="display:inline;">
+                                {% csrf_token %}
+                                <button type="submit" class="btn-delete">Delete</button>
+                            </form>
+                            <a href="{% url 'host_room' quiz.id %}" class="btn-host">Host</a>
+                        </div>
+                    </div>
+                {% empty %}
+                    <p class="quizzes-empty">You don't have any quizzes yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="global-actions">
+            <a href="{% url 'create_quiz' %}" class="btn-create">Create Quiz</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Host Room{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/host_room.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="host-room-section">
+    <div
+        class="host-room-container"
+        id="host-room-root"
+        data-quiz-id="{{ quiz.id }}"
+        data-room-code="{{ room.code }}"
+        data-username="{{ request.user.username }}"
+    >
+        <h1 class="host-room-title">Host Room</h1>
+        <p class="host-room-subtitle">Manage your quiz lobby</p>
+
+        <div class="host-room-info">
+            <div class="host-room-detail"><strong>Quiz title:</strong> {{ quiz.title }}</div>
+            <div class="host-room-detail"><strong>Lobby code:</strong> <span id="lobby-code">{{ room.code }}</span></div>
+            <div class="host-room-detail"><strong>Number of users in lobby:</strong> <span id="players-count">0</span></div>
+        </div>
+
+        <div class="players-section">
+            <h3>Players in Lobby</h3>
+            <div class="players-list" id="players-list">
+                <div class="player-item">
+                    <div class="player-info">
+                        <div class="player-name">Waiting for players...</div>
+                        <div class="player-status status-not-ready">Not Ready</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="host-room-actions">
+           <button type="button" id="start-game-btn" class="btn-primary">
+                Start Game
+            </button>
+
+            <a href="{% url 'index' %}" class="btn-secondary">
+                Cancel
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/host_room.js' %}"></script>
+{% endblock %}

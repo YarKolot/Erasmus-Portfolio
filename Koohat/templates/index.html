@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Koohat - Quiz Platform{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/variables.css' %}">
+<link rel="stylesheet" href="{% static 'css/index.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-container">
+        <h1 class="hero-title">
+            Quiz. Compete. Win.
+        </h1>
+        <p class="hero-subtitle">
+            Create interactive quizzes and play with friends in real-time.
+        </p>
+
+        <!-- Main Buttons -->
+        <div class="hero-buttons">
+            <a href="{% url 'create_quiz' %}" class="btn-primary">
+                Create Quiz
+            </a>
+            <a href="{% url 'join_room' %}" class="btn-secondary">
+                Join Game
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Features -->
+<section class="features-section">
+    <div class="features-container">
+        <h2 class="section-title">Features</h2>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3 class="feature-title">Real-time</h3>
+                <p class="feature-description">Zero-lag gameplay for all participants</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3 class="feature-title">Customizable</h3>
+                <p class="feature-description">Create unique quizzes with ease</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3 class="feature-title">Competitive</h3>
+                <p class="feature-description">Live leaderboards and results</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="how-it-works-section">
+    <div class="how-it-works-container">
+        <h2 class="section-title">How it works</h2>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div>
+                    <h3 class="step-title">Create Your Quiz</h3>
+                    <p class="step-description">Add questions and set up your game</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <div>
+                    <h3 class="step-title">Share Game PIN</h3>
+                    <p class="step-description">Players join with a unique code</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <div>
+                    <h3 class="step-title">Play & Win</h3>
+                    <p class="step-description">Compete in real-time and see results</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="cta-container">
+        <h2 class="cta-title">Ready to play?</h2>
+        <p class="cta-subtitle">Start creating quizzes now</p>
+        <a href="{% url 'create_quiz' %}" class="btn-primary">
+            Get Started
+        </a>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}{% endblock %}
