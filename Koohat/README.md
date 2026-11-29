@@ -70,11 +70,8 @@ pip install -r requirements.txt
 python manage.py migrate
 python manage.py createsuperuser  # optional
 
-# 4. Start Redis (Docker)
-docker run -d --name koohat-redis -p 6379:6379 redis:7-alpine
-
-# 5. Run ASGI server (required for WebSockets)
-daphne -b 0.0.0.0 -p 8000 koohat_site.asgi:application
+# 4. Run the local server
+python manage.py runserver
 ```
 
 Open `http://127.0.0.1:8000/`
@@ -95,14 +92,21 @@ pip install -r requirements.txt
 python manage.py migrate
 python manage.py createsuperuser  # optional
 
-# 4. Start Redis (Docker)
-docker run -d --name koohat-redis -p 6379:6379 redis:7-alpine
-
-# 5. Run ASGI server
-daphne -b 0.0.0.0 -p 8000 koohat_site.asgi:application
+# 4. Run the local server
+python manage.py runserver
 ```
 
-> **Note:** For local testing without Redis, WebSocket features (multiplayer sync) won't work. Use the scripts below for easy public sharing.
+> **Note:** `manage.py runserver` serves the app (including WebSockets) via the ASGI config, so no separate Daphne process is needed for local use. Multiplayer sync across devices additionally requires a running Redis (see below); on a single machine everything works out of the box.
+
+### Redis (optional, for real-time sync)
+
+Real-time synchronization uses Redis as the Channels layer. Start it with Docker:
+
+```bash
+docker run -d --name koohat-redis -p 6379:6379 redis:7-alpine
+```
+
+Then run the server as above. Without Redis, single-machine gameplay still works, but cross-device sync won't.
 
 ---
 

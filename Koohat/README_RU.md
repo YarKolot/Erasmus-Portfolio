@@ -70,11 +70,8 @@ pip install -r requirements.txt
 python manage.py migrate
 python manage.py createsuperuser  # опционально
 
-# 4. Запуск Redis (Docker)
-docker run -d --name koohat-redis -p 6379:6379 redis:7-alpine
-
-# 5. Запуск ASGI-сервера (нужен для WebSockets)
-daphne -b 0.0.0.0 -p 8000 koohat_site.asgi:application
+# 4. Запуск локального сервера
+python manage.py runserver
 ```
 
 Откройте `http://127.0.0.1:8000/`
@@ -95,14 +92,21 @@ pip install -r requirements.txt
 python manage.py migrate
 python manage.py createsuperuser  # опционально
 
-# 4. Запуск Redis (Docker)
-docker run -d --name koohat-redis -p 6379:6379 redis:7-alpine
-
-# 5. Запуск ASGI-сервера
-daphne -b 0.0.0.0 -p 8000 koohat_site.asgi:application
+# 4. Запуск локального сервера
+python manage.py runserver
 ```
 
-> **Важно:** Для локального тестирования без Redis WebSocket-функции (мультиплеерная синхронизация) не будут работать. Используйте скрипты ниже для лёгкого публичного доступа.
+> **Важно:** `manage.py runserver` поднимает приложение (включая WebSockets) через ASGI-конфиг, поэтому отдельный процесс Daphne для локального запуска не нужен. Для мультиплеерной синхронизации между устройствами дополнительно нужен запущенный Redis (см. ниже); на одной машине всё работает из коробки.
+
+### Redis (опционально, для real-time синхронизации)
+
+Real-time синхронизация использует Redis как слой Channels. Запустите его через Docker:
+
+```bash
+docker run -d --name koohat-redis -p 6379:6379 redis:7-alpine
+```
+
+Затем запустите сервер командой выше. Без Redis одиночная игра на одной машине работает, но синхронизация между устройствами — нет.
 
 ---
 

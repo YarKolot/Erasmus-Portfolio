@@ -70,11 +70,8 @@ pip install -r requirements.txt
 python manage.py migrate
 python manage.py createsuperuser  # opcjonalnie
 
-# 4. Uruchomienie Redis (Docker)
-docker run -d --name koohat-redis -p 6379:6379 redis:7-alpine
-
-# 5. Uruchomienie serwera ASGI (wymagane dla WebSockets)
-daphne -b 0.0.0.0 -p 8000 koohat_site.asgi:application
+# 4. Uruchomienie lokalnego serwera
+python manage.py runserver
 ```
 
 Otwórz `http://127.0.0.1:8000/`
@@ -95,14 +92,21 @@ pip install -r requirements.txt
 python manage.py migrate
 python manage.py createsuperuser  # opcjonalnie
 
-# 4. Uruchomienie Redis (Docker)
-docker run -d --name koohat-redis -p 6379:6379 redis:7-alpine
-
-# 5. Uruchomienie serwera ASGI
-daphne -b 0.0.0.0 -p 8000 koohat_site.asgi:application
+# 4. Uruchomienie lokalnego serwera
+python manage.py runserver
 ```
 
-> **Ważne:** Do testów lokalnych bez Redis funkcje WebSocket (synchronizacja wieloosobowa) nie będą działać. Użyj skryptów poniżej do łatwego udostępniania publicznego.
+> **Ważne:** `manage.py runserver` uruchamia aplikację (wraz z WebSocketami) przez konfigurację ASGI, więc do lokalnego użytku nie potrzeba osobnego procesu Daphne. Synchronizacja wieloosobowa między urządzeniami wymaga dodatkowo działającego Redis (patrz niżej); na jednej maszynie wszystko działa od razu.
+
+### Redis (opcjonalnie, do synchronizacji real-time)
+
+Synchronizacja real-time używa Redis jako warstwy Channels. Uruchom go przez Docker:
+
+```bash
+docker run -d --name koohat-redis -p 6379:6379 redis:7-alpine
+```
+
+Następnie uruchom serwer poleceniem powyżej. Bez Redis gra jednoosobowa na jednej maszynie działa, ale synchronizacja między urządzeniami — nie.
 
 ---
 
