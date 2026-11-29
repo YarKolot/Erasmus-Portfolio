@@ -1,6 +1,6 @@
 # Erasmus Portfolio
 
-A collection of my projects, gathered in one place as a portfolio. Each folder is a self-contained project with its own `README` and run instructions.
+A collection of some of my projects, gathered in one place as a portfolio. Each folder is a self-contained project with its own `README` and run instructions.
 
 ## Clone
 
