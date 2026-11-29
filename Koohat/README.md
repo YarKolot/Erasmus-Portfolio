@@ -58,8 +58,8 @@ redis>=5.2,<6
 
 ```bash
 # 1. Clone & enter
-git clone https://github.com/MichalKorczynski/koohat_blyat.git
-cd koohat_blyat
+git clone https://github.com/YarKolot/Erasmus-Portfolio.git
+cd Erasmus-Portfolio/Koohat
 
 # 2. Virtual environment & deps
 python3 -m venv .venv
@@ -83,8 +83,8 @@ Open `http://127.0.0.1:8000/`
 
 ```powershell
 # 1. Clone & enter
-git clone https://github.com/MichalKorczynski/koohat_blyat.git
-cd koohat_blyat
+git clone https://github.com/YarKolot/Erasmus-Portfolio.git
+cd Erasmus-Portfolio/Koohat
 
 # 2. Virtual environment & deps
 python -m venv .venv
@@ -224,4 +224,4 @@ MIT License — feel free to use for learning or personal projects.
 
 ## 🔗 Links
 
-- Repository: [github.com/MichalKorczynski/koohat_blyat](https://github.com/MichalKorczynski/koohat_blyat)
+- Repository: [github.com/YarKolot/Erasmus-Portfolio](https://github.com/YarKolot/Erasmus-Portfolio)

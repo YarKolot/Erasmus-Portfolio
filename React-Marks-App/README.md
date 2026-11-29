@@ -47,6 +47,8 @@ State lives in `App.tsx` as a `Subject[]` (`{ id, name, marks }`) and is passed 
 ## Running Locally
 
 ```bash
+git clone https://github.com/YarKolot/Erasmus-Portfolio.git
+cd Erasmus-Portfolio/React-Marks-App
 npm install
 npm run dev
 ```

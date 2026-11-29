@@ -2,6 +2,13 @@
 
 A collection of my projects, gathered in one place as a portfolio. Each folder is a self-contained project with its own `README` and run instructions.
 
+## Clone
+
+```bash
+git clone https://github.com/YarKolot/Erasmus-Portfolio.git
+cd Erasmus-Portfolio
+```
+
 ## Projects
 
 ### [AIML](./AIML)

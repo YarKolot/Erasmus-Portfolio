@@ -58,8 +58,8 @@ redis>=5.2,<6
 
 ```bash
 # 1. Клонирование и вход в папку
-git clone https://github.com/MichalKorczynski/koohat_blyat.git
-cd koohat_blyat
+git clone https://github.com/YarKolot/Erasmus-Portfolio.git
+cd Erasmus-Portfolio/Koohat
 
 # 2. Виртуальное окружение и зависимости
 python3 -m venv .venv
@@ -83,8 +83,8 @@ daphne -b 0.0.0.0 -p 8000 koohat_site.asgi:application
 
 ```powershell
 # 1. Клонирование и вход в папку
-git clone https://github.com/MichalKorczynski/koohat_blyat.git
-cd koohat_blyat
+git clone https://github.com/YarKolot/Erasmus-Portfolio.git
+cd Erasmus-Portfolio/Koohat
 
 # 2. Виртуальное окружение и зависимости
 python -m venv .venv
@@ -224,4 +224,4 @@ MIT License — свободно используйте для обучения 
 
 ## 🔗 Ссылки
 
-- Репозиторий: [github.com/MichalKorczynski/koohat_blyat](https://github.com/MichalKorczynski/koohat_blyat)
+- Репозиторий: [github.com/YarKolot/Erasmus-Portfolio](https://github.com/YarKolot/Erasmus-Portfolio)

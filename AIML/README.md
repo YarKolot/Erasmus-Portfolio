@@ -38,7 +38,8 @@ Each subproject that needs them ships its own `requirements.txt`.
 ## Running a subproject
 
 ```bash
-cd Regressions/<ProjectName>
+git clone https://github.com/YarKolot/Erasmus-Portfolio.git
+cd Erasmus-Portfolio/AIML/Regressions/<ProjectName>
 pip install -r requirements.txt   # if present
 python main.py
 ```

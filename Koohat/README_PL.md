@@ -58,8 +58,8 @@ redis>=5.2,<6
 
 ```bash
 # 1. Klonowanie i wejście do folderu
-git clone https://github.com/MichalKorczynski/koohat_blyat.git
-cd koohat_blyat
+git clone https://github.com/YarKolot/Erasmus-Portfolio.git
+cd Erasmus-Portfolio/Koohat
 
 # 2. Środowisko wirtualne i zależności
 python3 -m venv .venv
@@ -83,8 +83,8 @@ Otwórz `http://127.0.0.1:8000/`
 
 ```powershell
 # 1. Klonowanie i wejście do folderu
-git clone https://github.com/MichalKorczynski/koohat_blyat.git
-cd koohat_blyat
+git clone https://github.com/YarKolot/Erasmus-Portfolio.git
+cd Erasmus-Portfolio/Koohat
 
 # 2. Środowisko wirtualne i zależności
 python -m venv .venv
@@ -224,4 +224,4 @@ Licencja MIT — wolne użytkowanie do celów edukacyjnych i projektów prywatny
 
 ## 🔗 Linki
 
-- Repozytorium: [github.com/MichalKorczynski/koohat_blyat](https://github.com/MichalKorczynski/koohat_blyat)
+- Repozytorium: [github.com/YarKolot/Erasmus-Portfolio](https://github.com/YarKolot/Erasmus-Portfolio)

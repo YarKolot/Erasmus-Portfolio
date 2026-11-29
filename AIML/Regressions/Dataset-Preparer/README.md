@@ -41,6 +41,8 @@ pip install pandas numpy matplotlib seaborn
 ## Run
 
 ```bash
+git clone https://github.com/YarKolot/Erasmus-Portfolio.git
+cd Erasmus-Portfolio/AIML/Regressions/Dataset-Preparer
 python main.py
 ```
 

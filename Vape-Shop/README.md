@@ -1,6 +1,6 @@
 # Cloud Zone Vape Shop — Telegram Bot & E-commerce Web App
 
-Online vape store with a Telegram bot and a web catalog. Built for a real shop run with friends; the store is now closed, but the code and a partially working site remain: https://cloudzone.free.nf/index.php
+Online vape store with a Telegram bot and a web catalog. Developed for a live retail business that I co-managed with friends; the store is now closed, but the code and a partially working site remain: https://cloudzone.free.nf/index.php
 
 ## Overview
 
@@ -14,7 +14,7 @@ Online vape store with a Telegram bot and a web catalog. Built for a real shop r
 - **Backend v1:** Python, Flask, mysql-connector-python
 - **Backend v2:** PHP (shared hosting), `.htaccess`
 - **Bot:** Python, aiogram 3, FSM, callbacks
-- **Database:** MySQL/MariaDB (InnoDB, utf8mb4)
+- **Database:** MySQL/MariaDB
 - **Frontend:** HTML/CSS/JS, Telegram WebApp/WebView
 - **Localization:** JSON files for 4 languages
 
@@ -52,6 +52,11 @@ Tables: `users`, `products`, `product_translations`, `cart_items`, `orders`, `or
 
 The bot is currently offline because its hosting expired. It can still be run locally:
 
+0. Clone the repository:
+   ```bash
+   git clone https://github.com/YarKolot/Erasmus-Portfolio.git
+   cd Erasmus-Portfolio/Vape-Shop
+   ```
 1. Create a MySQL/MariaDB database and import the SQL from `db_project/` (v1) or `db_project_new/` (v2).
 2. Configure `project/settings.json` or `project_new/settings.json` (bot token, DB credentials, site URLs).
 3. Install dependencies and run the bot and (for v1) the Flask backend.

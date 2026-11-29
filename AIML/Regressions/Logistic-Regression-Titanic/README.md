@@ -55,6 +55,8 @@ pip install -r requirements.txt
 ## Run
 
 ```bash
+git clone https://github.com/YarKolot/Erasmus-Portfolio.git
+cd Erasmus-Portfolio/AIML/Regressions/Logistic-Regression-Titanic
 python main.py
 ```
 

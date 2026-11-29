@@ -39,6 +39,8 @@ pip install numpy matplotlib
 ## Run
 
 ```bash
+git clone https://github.com/YarKolot/Erasmus-Portfolio.git
+cd Erasmus-Portfolio/AIML/Regressions/Simple-Linear-Regression
 python main.py
 ```
 
