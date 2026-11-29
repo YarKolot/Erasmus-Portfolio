@@ -223,9 +223,3 @@ This project was built as a **school project** by a team of two:
 ## 📝 License
 
 MIT License — feel free to use for learning or personal projects.
-
----
-
-## 🔗 Links
-
-- Repository: [github.com/YarKolot/Erasmus-Portfolio](https://github.com/YarKolot/Erasmus-Portfolio)

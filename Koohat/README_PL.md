@@ -223,9 +223,3 @@ Projekt powstał jako **projekt szkolny** zespołu dwóch osób:
 ## 📝 Licencja
 
 Licencja MIT — wolne użytkowanie do celów edukacyjnych i projektów prywatnych.
-
----
-
-## 🔗 Linki
-
-- Repozytorium: [github.com/YarKolot/Erasmus-Portfolio](https://github.com/YarKolot/Erasmus-Portfolio)

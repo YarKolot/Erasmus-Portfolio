@@ -223,9 +223,3 @@ REDIS_PORT=6379
 ## 📝 Лицензия
 
 MIT License — свободно используйте для обучения или личных проектов.
-
----
-
-## 🔗 Ссылки
-
-- Репозиторий: [github.com/YarKolot/Erasmus-Portfolio](https://github.com/YarKolot/Erasmus-Portfolio)
